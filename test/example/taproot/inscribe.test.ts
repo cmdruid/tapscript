@@ -6,7 +6,7 @@ import { util }       from '@cmdcode/crypto-utils'
 import { Address, Signer, Tap, Tx, } from '../../../src/index.js'
 
 import fs      from 'fs/promises'
-import { URL } from 'url'
+import { URL, fileURLToPath } from 'url'
 
 export async function inscription (t : Test, wallet : CoreWallet) : Promise<void> {
   t.test('Example of an inscription transaction.', async t => {
@@ -23,7 +23,7 @@ export async function inscription (t : Test, wallet : CoreWallet) : Promise<void
     * environment, please check out the Web File API:
     * https://developer.mozilla.org/en-US/docs/Web/API/File 
     */
-    const imgpath = new URL('./image.png', import.meta.url).pathname
+    const imgpath = fileURLToPath(new URL('./image.png', import.meta.url))
     const imgdata = await fs.readFile(imgpath).then(e => new Uint8Array(e))
 
     /**
